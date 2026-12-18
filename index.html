@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QA План: Men Throw Rocks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: '#111827',
+            card: '#18181b',
+            cardHover: '#202024'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Markdown content inside spoiler */
+    .md-body p { margin-bottom: 0.5rem; line-height: 1.5; }
+    .md-body p:last-child { margin-bottom: 0; }
+    .md-body ul, .md-body ol { margin: 0.35rem 0 0.65rem 1.25rem; }
+    .md-body ul { list-style-type: disc; }
+    .md-body ol { list-style-type: decimal; }
+    .md-body li { margin-bottom: 0.25rem; line-height: 1.45; }
+    .md-body code {
+      background: #27272a;
+      color: #fde68a;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.85em;
+      word-break: break-word;
+    }
+    .md-body strong { color: #f4f4f5; font-weight: 600; }
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.6rem 0;
+      font-size: 0.8125rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .md-body th, .md-body td {
+      border: 1px solid #3f3f46;
+      padding: 0.4rem 0.55rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .md-body th {
+      background: #27272a;
+      color: #e4e4e7;
+      font-weight: 600;
+    }
+    .md-body tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-emerald-500/30">
+
+  <!-- Sticky Compact Top Bar -->
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-2xl mx-auto px-3 pt-2.5 pb-2">
+      <!-- Row 1: Title & Actions -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 id="appTitle" class="text-sm sm:text-base font-bold tracking-tight text-zinc-100 truncate">
+            QA План: Men Throw Rocks
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] font-medium mt-0.5">
+            <span class="text-emerald-400" id="statPassed">✓ 0</span>
+            <span class="text-zinc-600">•</span>
+            <span class="text-rose-400" id="statFailed">✕ 0</span>
+            <span class="text-zinc-600">•</span>
+            <span class="text-zinc-400" id="statRemaining">○ 0</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="langBtn" type="button" title="Language / Язык"
+            class="inline-flex items-center justify-center h-9 px-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 hover:text-white active:scale-95 transition text-xs font-bold tracking-wide">
+            EN
+          </button>
+
+          <button id="helpBtn" type="button" title="Формат .md"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:text-white active:scale-95 transition text-sm font-bold">
+            ?
+          </button>
+
+          <label for="mdFileInput" title="Загрузить .md файл"
+            class="cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:text-white active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+          </label>
+          <input id="mdFileInput" type="file" accept=".md,.markdown,.txt" class="hidden" />
+
+          <button id="exportBtn" type="button" title="Экспорт отчёта"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:text-white active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+          </button>
+
+          <button id="resetBtn" type="button" title="Сбросить прогресс"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:bg-rose-950/60 hover:border-rose-800 hover:text-rose-300 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-2 flex">
+        <div id="barPassed" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        <div id="barFailed" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="filterBar" class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition bg-zinc-100 text-zinc-900">
+          Все
+        </button>
+        <button data-filter="remaining" class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-zinc-200">
+          Осталось
+        </button>
+        <button data-filter="failed" class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition bg-zinc-900 text-rose-400/90 border border-zinc-800 hover:text-rose-300">
+          Провалено
+        </button>
+        <button data-filter="passed" class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition bg-zinc-900 text-emerald-400/90 border border-zinc-800 hover:text-emerald-300">
+          Пройдено
+        </button>
+        <button data-filter="flaky" id="flakyFilterBtn" class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition bg-zinc-900 text-amber-400/90 border border-zinc-800 hover:text-amber-300 inline-flex items-center gap-1">
+          <span>Уже ломалось</span>
+          <span id="flakyCountBadge" class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checklist Container -->
+  <main class="max-w-2xl mx-auto px-3 pt-3" id="listContainer"></main>
+
+  <!-- Fail Confirmation Modal -->
+  <div id="failModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xs bg-zinc-900 border border-zinc-700 rounded-2xl p-5 shadow-2xl transform transition-all">
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </span>
+        <h2 class="text-base font-bold text-zinc-100">Тест провален?</h2>
+      </div>
+      <p id="failModalTitle" class="text-xs text-zinc-400 leading-relaxed mb-5 line-clamp-3"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="failNoBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 font-medium text-sm transition">
+          Нет
+        </button>
+        <button id="failYesBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-semibold text-sm shadow-lg shadow-rose-900/40 transition">
+          Да
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xs bg-zinc-900 border border-zinc-700 rounded-2xl p-5 shadow-2xl">
+      <h2 class="text-base font-bold text-zinc-100 mb-1.5">Сбросить прогресс?</h2>
+      <p class="text-xs text-zinc-400 mb-5">Все отметки «Пройдено», «Провалено» и счётчики провалов будут очищены.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="resetCancelBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 font-medium text-sm transition">
+          Отмена
+        </button>
+        <button id="resetConfirmBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-semibold text-sm transition">
+          Сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Report Modal -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-zinc-900 border border-zinc-700 rounded-2xl p-4 shadow-2xl flex flex-col max-h-[82vh]">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-zinc-100">Экспорт отчёта</h2>
+        <button id="exportCloseBtn" type="button" class="text-zinc-400 hover:text-zinc-100 p-1">✕</button>
+      </div>
+      <textarea id="exportText" readonly
+        class="w-full h-64 bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-200 font-mono resize-none focus:outline-none focus:border-zinc-600"></textarea>
+      <div class="grid grid-cols-2 gap-2.5 mt-3">
+        <button id="copyReportBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-100 font-medium text-sm transition">
+          Копировать
+        </button>
+        <button id="downloadReportBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold text-sm transition">
+          Скачать .txt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Markdown Format Help Modal -->
+  <div id="helpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-zinc-900 border border-zinc-700 rounded-2xl p-4 shadow-2xl flex flex-col max-h-[82vh]">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-zinc-100">Памятка: формат .md для загрузки</h2>
+        <button id="helpCloseBtn" type="button" class="text-zinc-400 hover:text-zinc-100 p-1">✕</button>
+      </div>
+      <div class="overflow-y-auto space-y-3 text-xs text-zinc-300 pr-1">
+        <p class="text-zinc-400 leading-relaxed">
+          Приложение автоматически разбирает Markdown-файл на разделы и тестируемые пункты. Всё описание под пунктом прячется под спойлер «Подробнее ▾».
+        </p>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 font-mono text-[11px] leading-relaxed text-zinc-200 whitespace-pre-wrap"># 1. Название раздела
+
+## 1.1. Название пункта
+Описание, шаги и ожидаемый результат:
+1. Шаг первый
+2. Шаг второй
+- **Ожидается:** всё работает
+
+### 1.2. Подпункт (тоже станет отдельной карточкой)
+| Колонка | Значение |
+|---|---|
+| Пример | \`100\` |</div>
+        <ul class="list-disc pl-4 space-y-1.5 text-zinc-300 leading-relaxed">
+          <li><code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">#</code> и <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">##</code> без номера подпункта создают <strong>заголовок раздела</strong>.</li>
+          <li><code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">## 1.1.</code> и <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">###</code> создают <strong>отдельный тестируемый пункт</strong>.</li>
+          <li>Внутри спойлера поддерживаются <strong>списки</strong>, <strong>таблицы</strong>, <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">**жирный текст**</code> и <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">`код`</code>.</li>
+          <li>Статус и счётчик провалов сохраняются отдельно в браузере (<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">localStorage</code>).</li>
+        </ul>
+      </div>
+      <button id="helpOkBtn" type="button"
+        class="mt-4 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-sm font-medium transition">
+        Понятно
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-100 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+  </div>
+
+  <!-- Embedded Default Markdown (testPlam.md) -->
+  <script type="text/plain" id="defaultMarkdown"># Поэтапный план ручного тестирования Sky Courier: Windmill Isles
+
+## 0. Подготовка
+
+### 0.1. Сохранить исходное состояние
+
+1. Сделайте резервную копию профиля из `Application.persistentDataPath/Saves`.
+2. Подготовьте два сценария проверки:
+   - **новая игра** — открытие островов и рецептов с нуля;
+   - **Continue на основном сохранении** — совместимость со старыми контрактами.
+3. Откройте `CourierDebugConfig`:
+   - `_unlimitedFuel = false` для честной проверки;
+   - `_offlineMode = true` для теста без облачных сохранений.
+4. Установите разрешение **1280×800**.
+5. Откройте Console и очистите её перед запуском.
+
+**Прошло:** резервная копия создана, чит-режим выключен, ошибок на старте нет.
+**Ошибка:** тест начинается с изменённым прогрессом или включённым бесконечным топливом.
+
+### 0.2. Что записывать при ошибке
+
+- текущая погода и сила ветра;
+- масса груза на борту и остаток топлива;
+- статус контракта до/после;
+- активная локаль и разрешение экрана;
+- устройство ввода (клавиатура/мышь или геймпад);
+- текст из Console и скриншот.
+
+Для проверки точной оплаты учитывайте коэффициент срочности: базовая награда может быть умножена на `1.0`, `1.25` или `1.5`.
+
+---
+
+# 1. Главное меню и настройки
+
+## 1.1. Первый запуск
+
+**Действия:**
+1. Запустить приложение через `MainMenu_Scene`.
+2. Подождать 5 секунд без нажатий.
+3. Проверить Console.
+
+**Ожидается:**
+- фоновый остров и мельницы загружаются плавно;
+- нет чёрного/розового экрана и зависаний;
+- видны кнопки New Game, Settings и Credits;
+- кнопка Continue появляется только при наличии сохранения;
+- нет сырых ключей локализации, `{0}` или `[missing]`.
+
+**Ошибка:**
+- `NullReferenceException` в меню;
+- текст выходит за рамки кнопок;
+- меню не реагирует на геймпад.
+
+## 1.2. Настройки и локализации
+
+**Действия:**
+1. Открыть Settings и пройти вкладки Audio, Video, Controls, Gameplay.
+2. Поочерёдно переключить язык (RU, EN, DE, FR, ES, JA).
+3. Проверить единицы измерения (метрические / имперские).
+
+**Ожидается:**
+- интерфейс обновляется мгновенно без перезапуска;
+- скорость ветра и расстояние меняются на м/с и мили;
+- настройки сохраняются после перезапуска игры.
+
+**Ошибка:**
+- часть интерфейса остаётся на предыдущем языке;
+- ползунки громкости не влияют на звук.
+
+---
+
+# 2. Управление дирижаблем и физика
+
+## 2.1. Взлёт, посадка и турбулентность
+
+**Действия:**
+1. Взлететь с посадочной площадки стартового острова.
+2. Набрать высоту, выполнить разворот на 180°.
+3. Войти в зону бокового ветра и приземлиться.
+
+**Ожидается:**
+- управление отзывчивое и не зависит от раскладки клавиатуры;
+- ветер плавно сносит дирижабль, не ломая камеру;
+- при мягкой посадке груз не получает урон;
+- индикатор `AltimeterUI` показывает корректную высоту.
+
+**Ошибка:**
+- дирижабль проваливается сквозь платформу;
+- камера дёргается при переходе в режим посадки;
+- не работает тормоз на геймпаде.
+
+---
+
+# 3. Контракты, грузы и экономика
+
+## 3.1. Баланс наград за посылки
+
+Проверить доставку трёх типов груза с базовым состоянием `100%`:
+
+| Тип груза | Вес | Бонус за скорость | Базовая награда |
+|---|---:|---:|---:|
+| Обычное письмо | 1 кг | +15 | 50 монет |
+| Ящик со стеклом | 12 кг | +40 | 140 монет |
+| Деталь мельницы | 35 кг | +80 | 320 монет |
+
+**Ожидается:**
+- награда начисляется ровно один раз при сдаче;
+- хрупкий груз теряет часть стоимости при жёсткой посадке;
+- прогресс контракта сразу отображается в журнале.
+
+**Ошибка:**
+- двойное начисление монет;
+- отрицательная награда при повреждении ящика;
+- груз остаётся закреплённым в багажнике после сдачи.
+
+## 3.2. Цепочка срочных доставок
+
+**Действия:**
+1. Взять срочный контракт на 3 острова.
+2. Уложиться в таймер `03:00` на первом отрезке.
+3. Провалить таймер на втором и сдать груз.
+
+**Ожидается:**
+- за вовремя выполненный этап начисляется множитель `1.5`;
+- при просрочке контракт остаётся активным, но бонус сгорает;
+- уведомление о завершении показывается один раз.
+
+**Ошибка:**
+- таймер не останавливается во время паузы;
+- просроченный контракт невозможно сдать.
+
+---
+
+# 4. Погода, цикл дня и особые события
+
+## 4.1. Гроза и маяки
+
+**Действия:**
+1. Переключить погоду на `Storm`.
+2. Подлететь к выключенному маяку и активировать генератор.
+3. Подождать 30 секунд.
+
+**Ожидается:**
+- запускаются VFX дождя и звука ветра;
+- свет маяка рассеивает туман в радиусе видимости;
+- открывается достижение `ACH_LIGHT_THE_WAY`.
+
+**Ошибка:**
+- дождь идёт внутри ангара;
+- падение FPS ниже 30 при включённом свете маяка.
+
+## 4.2. Фоторежим (Photo Mode)
+
+**Действия:**
+1. Войти в Photo Mode через `P` / `Select`.
+2. Проверить движение камеры, изменение FOV и наклон.
+3. Выйти обратно в игру.
+
+**Ожидается:**
+- симуляция ставится на паузу (`timeScale = 0`);
+- HUD полностью скрыт;
+- после выхода восстанавливается исходная камера и управление.
+
+**Ошибка:**
+- игра остаётся на паузе после выхода;
+- невозможно закрыть фоторежим с геймпада.
+
+---
+
+## Критерии завершения публичного демо-теста
+
+Тест считается успешным, если:
+- нет блокирующих ошибок в Console;
+- все типы контрактов корректно рассчитывают награду;
+- сохранение и Continue восстанавливают позицию дирижабля;
+- все локали отображаются без переполнения UI;
+- основной маршрут проходится без мыши на геймпаде.</script>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_STATUS = 'qa_plan_statuses_v1';
+      const STORAGE_KEY_FAIL_COUNTS = 'qa_plan_fail_counts_v1';
+      const STORAGE_KEY_MD = 'qa_plan_custom_md_v1';
+      const STORAGE_KEY_TITLE = 'qa_plan_custom_title_v1';
+      const STORAGE_KEY_LANG = 'qa_plan_lang_v1';
+
+      const I18N = {
+        ru: {
+          defaultTitle: 'QA План: Men Throw Rocks',
+          helpTitleAttr: 'Формат .md',
+          uploadTitleAttr: 'Загрузить .md файл',
+          exportTitleAttr: 'Экспорт отчёта',
+          resetTitleAttr: 'Сбросить прогресс',
+          langSwitchLabel: 'EN',
+          filterAll: 'Все',
+          filterRemaining: 'Осталось',
+          filterFailed: 'Провалено',
+          filterPassed: 'Пройдено',
+          filterFlaky: 'Уже ломалось',
+          failModalTitle: 'Тест провален?',
+          yes: 'Да',
+          no: 'Нет',
+          resetModalTitle: 'Сбросить прогресс?',
+          resetModalDesc: 'Все отметки «Пройдено», «Провалено» и счётчики провалов будут очищены.',
+          cancel: 'Отмена',
+          resetConfirm: 'Сбросить',
+          exportModalTitle: 'Экспорт отчёта',
+          copy: 'Копировать',
+          downloadTxt: 'Скачать .txt',
+          helpModalTitle: 'Памятка: формат .md для загрузки',
+          helpIntro: 'Приложение автоматически разбирает Markdown-файл на разделы и тестируемые пункты. Всё описание под пунктом прячется под спойлер «Подробнее ▾».',
+          helpList: [
+            '<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">#</code> и <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">##</code> без номера подпункта создают <strong>заголовок раздела</strong>.',
+            '<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">## 1.1.</code> и <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">###</code> создают <strong>отдельный тестируемый пункт</strong>.',
+            'Внутри спойлера поддерживаются <strong>списки</strong>, <strong>таблицы</strong>, <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">**жирный текст**</code> и <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">`код`</code>.',
+            'Статус и счётчик провалов сохраняются отдельно в браузере (<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">localStorage</code>).'
+          ],
+          helpOk: 'Понятно',
+          defaultSection: 'Общие проверки',
+          failedBadge: 'ПРОВАЛЕНО',
+          failCountTooltip: (n) => `Провалено раз: ${n}`,
+          togglePassAria: 'Отметить выполнено',
+          spoilerShow: 'Подробнее',
+          spoilerHide: 'Скрыть',
+          emptyFilter: 'В этом фильтре пока нет пунктов',
+          toastNoItems: 'Не удалось найти пункты в файле',
+          toastLoaded: (name) => `Загружен: ${name}`,
+          toastReset: 'Прогресс и счётчики сброшены',
+          toastCopied: 'Отчёт скопирован',
+          toastCopyFail: 'Не удалось скопировать',
+          reportSummary: (p, f, r) => `Пройдено: ${p} | Провалено: ${f} | Осталось: ${r}`,
+          reportFailedHeader: '=== ПРОВАЛЕНО ===',
+          reportRemainingHeader: '=== НЕ ПРОВЕРЕНО ===',
+          reportPassedHeader: '=== ПРОЙДЕНО ===',
+          reportFailSuffix: (fc) => ` [провалов: ${fc}]`
+        },
+        en: {
+          defaultTitle: 'QA Plan: Men Throw Rocks',
+          helpTitleAttr: '.md format guide',
+          uploadTitleAttr: 'Upload .md file',
+          exportTitleAttr: 'Export report',
+          resetTitleAttr: 'Reset progress',
+          langSwitchLabel: 'RU',
+          filterAll: 'All',
+          filterRemaining: 'Remaining',
+          filterFailed: 'Failed',
+          filterPassed: 'Passed',
+          filterFlaky: 'Previously failed',
+          failModalTitle: 'Test failed?',
+          yes: 'Yes',
+          no: 'No',
+          resetModalTitle: 'Reset progress?',
+          resetModalDesc: 'All Passed, Failed marks and failure counters will be cleared.',
+          cancel: 'Cancel',
+          resetConfirm: 'Reset',
+          exportModalTitle: 'Export report',
+          copy: 'Copy',
+          downloadTxt: 'Download .txt',
+          helpModalTitle: 'Guide: .md format for upload',
+          helpIntro: 'The app automatically parses a Markdown file into sections and test items. All details under an item are tucked into a "Details ▾" spoiler.',
+          helpList: [
+            '<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">#</code> and <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">##</code> without a sub-item number create a <strong>section header</strong>.',
+            '<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">## 1.1.</code> and <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">###</code> create a <strong>separate test item</strong>.',
+            'Spoilers support <strong>lists</strong>, <strong>tables</strong>, <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">**bold text**</code>, and <code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">`code`</code>.',
+            'Statuses and fail counters are saved locally in your browser (<code class="bg-zinc-800 text-amber-200 px-1 py-0.5 rounded">localStorage</code>).'
+          ],
+          helpOk: 'Got it',
+          defaultSection: 'General checks',
+          failedBadge: 'FAILED',
+          failCountTooltip: (n) => `Failed count: ${n}`,
+          togglePassAria: 'Mark as passed',
+          spoilerShow: 'Details',
+          spoilerHide: 'Hide',
+          emptyFilter: 'No items in this filter yet',
+          toastNoItems: 'No test items found in file',
+          toastLoaded: (name) => `Loaded: ${name}`,
+          toastReset: 'Progress and counters reset',
+          toastCopied: 'Report copied',
+          toastCopyFail: 'Failed to copy',
+          reportSummary: (p, f, r) => `Passed: ${p} | Failed: ${f} | Remaining: ${r}`,
+          reportFailedHeader: '=== FAILED ===',
+          reportRemainingHeader: '=== UNTESTED ===',
+          reportPassedHeader: '=== PASSED ===',
+          reportFailSuffix: (fc) => ` [fails: ${fc}]`
+        }
+      };
+
+      let currentLang = 'ru';
+      let statuses = {};
+      let failCounts = {};
+      let currentFilter = 'all';
+      let sections = [];
+      let activeFailItemId = null;
+
+      function t(key, ...args) {
+        const val = I18N[currentLang][key] ?? I18N.ru[key];
+        return typeof val === 'function' ? val(...args) : val;
+      }
+
+      // DOM elements
+      const langBtn = document.getElementById('langBtn');
+      const helpBtn = document.getElementById('helpBtn');
+      const exportBtn = document.getElementById('exportBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const uploadLabel = document.querySelector('label[for="mdFileInput"]');
+      const listContainer = document.getElementById('listContainer');
+      const appTitleEl = document.getElementById('appTitle');
+      const statPassedEl = document.getElementById('statPassed');
+      const statFailedEl = document.getElementById('statFailed');
+      const statRemainingEl = document.getElementById('statRemaining');
+      const flakyCountBadgeEl = document.getElementById('flakyCountBadge');
+      const barPassedEl = document.getElementById('barPassed');
+      const barFailedEl = document.getElementById('barFailed');
+      const failModal = document.getElementById('failModal');
+      const failModalTitle = document.getElementById('failModalTitle');
+      const failYesBtn = document.getElementById('failYesBtn');
+      const failNoBtn = document.getElementById('failNoBtn');
+      const resetModal = document.getElementById('resetModal');
+      const exportModal = document.getElementById('exportModal');
+      const exportText = document.getElementById('exportText');
+      const helpModal = document.getElementById('helpModal');
+      const toastEl = document.getElementById('toast');
+      function applyLanguage() {
+        document.documentElement.lang = currentLang;
+        langBtn.textContent = t('langSwitchLabel');
+        helpBtn.title = t('helpTitleAttr');
+        if (uploadLabel) uploadLabel.title = t('uploadTitleAttr');
+        exportBtn.title = t('exportTitleAttr');
+        resetBtn.title = t('resetTitleAttr');
+
+        if (!localStorage.getItem(STORAGE_KEY_TITLE)) {
+          appTitleEl.textContent = t('defaultTitle');
+          document.title = t('defaultTitle');
+        }
+
+        // Filter pills
+        document.querySelector('.filter-pill[data-filter="all"]').textContent = t('filterAll');
+        document.querySelector('.filter-pill[data-filter="remaining"]').textContent = t('filterRemaining');
+        document.querySelector('.filter-pill[data-filter="failed"]').textContent = t('filterFailed');
+        document.querySelector('.filter-pill[data-filter="passed"]').textContent = t('filterPassed');
+        const flakySpan = document.querySelector('#flakyFilterBtn > span:first-child');
+        if (flakySpan) flakySpan.textContent = t('filterFlaky');
+
+        // Fail modal
+        failModal.querySelector('h2').textContent = t('failModalTitle');
+        failYesBtn.textContent = t('yes');
+        failNoBtn.textContent = t('no');
+
+        // Reset modal
+        resetModal.querySelector('h2').textContent = t('resetModalTitle');
+        resetModal.querySelector('p').textContent = t('resetModalDesc');
+        document.getElementById('resetCancelBtn').textContent = t('cancel');
+        document.getElementById('resetConfirmBtn').textContent = t('resetConfirm');
+
+        // Export modal
+        exportModal.querySelector('h2').textContent = t('exportModalTitle');
+        document.getElementById('copyReportBtn').textContent = t('copy');
+        document.getElementById('downloadReportBtn').textContent = t('downloadTxt');
+
+        // Help modal
+        helpModal.querySelector('h2').textContent = t('helpModalTitle');
+        const helpIntroEl = helpModal.querySelector('p');
+        if (helpIntroEl) helpIntroEl.textContent = t('helpIntro');
+        const helpUl = helpModal.querySelector('ul');
+        if (helpUl) helpUl.innerHTML = t('helpList').map(li => `<li>${li}</li>`).join('');
+        document.getElementById('helpOkBtn').textContent = t('helpOk');
+
+        renderList();
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 2000);
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatInline(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        return out;
+      }
+
+      // Lightweight Markdown -> HTML renderer (supports bold, code, lists, tables, paragraphs)
+      function renderMarkdownBody(raw) {
+        const lines = raw.replace(/\r/g, '').split('\n');
+        let html = '';
+        let inUl = false;
+        let inOl = false;
+        let inTable = false;
+        let tableHeaderDone = false;
+
+        function closeLists() {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inOl) { html += '</ol>'; inOl = false; }
+        }
+        function closeTable() {
+          if (inTable) { html += '</tbody></table>'; inTable = false; tableHeaderDone = false; }
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed || trimmed === '---') {
+            closeLists();
+            closeTable();
+            continue;
+          }
+
+          // Table row
+          if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+            closeLists();
+            const cells = trimmed.slice(1, -1).split('|').map(c => c.trim());
+            const isSeparator = cells.every(c => /^:?-{2,}:?$/.test(c));
+            if (isSeparator) continue;
+
+            if (!inTable) {
+              inTable = true;
+              tableHeaderDone = false;
+              html += '<table><thead><tr>' + cells.map(c => `<th>${formatInline(c)}</th>`).join('') + '</tr></thead><tbody>';
+              tableHeaderDone = true;
+            } else {
+              html += '<tr>' + cells.map(c => `<td>${formatInline(c)}</td>`).join('') + '</tr>';
+            }
+            continue;
+          } else {
+            closeTable();
+          }
+
+          // Unordered list
+          if (/^[-*]\s+/.test(trimmed)) {
+            if (inOl) { html += '</ol>'; inOl = false; }
+            if (!inUl) { html += '<ul>'; inUl = true; }
+            html += `<li>${formatInline(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+            continue;
+          }
+
+          // Ordered list
+          if (/^\d+\.\s+/.test(trimmed)) {
+            if (inUl) { html += '</ul>'; inUl = false; }
+            if (!inOl) { html += '<ol>'; inOl = true; }
+            html += `<li>${formatInline(trimmed.replace(/^\d+\.\s+/, ''))}</li>`;
+            continue;
+          }
+
+          closeLists();
+          html += `<p>${formatInline(trimmed)}</p>`;
+        }
+
+        closeLists();
+        closeTable();
+        return html;
+      }
+
+      // Parse markdown into sections + checkable items
+      function parseMarkdownPlan(md) {
+        const lines = md.replace(/\r/g, '').split('\n');
+        const result = [];
+        let currentSection = null;
+        let currentItem = null;
+        let itemIndex = 0;
+
+        function ensureSection(title) {
+          const sec = { title: title.trim(), items: [] };
+          result.push(sec);
+          currentSection = sec;
+          return sec;
+        }
+
+        function pushItem(title) {
+          if (!currentSection) ensureSection(t('defaultSection'));
+          itemIndex += 1;
+          const cleanTitle = title.trim();
+          const item = {
+            id: `item_${itemIndex}_${cleanTitle.slice(0, 24).replace(/\s+/g, '_')}`,
+            title: cleanTitle,
+            bodyLines: []
+          };
+          currentSection.items.push(item);
+          currentItem = item;
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const hMatch = line.match(/^(#{1,3})\s+(.+)$/);
+
+          if (hMatch) {
+            const level = hMatch[1].length;
+            const text = hMatch[2].trim();
+
+            if (level === 1) {
+              // Skip top document title like "# Поэтапный план..." if it's the very first H1
+              if (i < 3 && result.length === 0 && !/^\d+\./.test(text)) {
+                continue;
+              }
+              currentItem = null;
+              ensureSection(text);
+            } else if (level === 2) {
+              // "## X.Y. ..." is a checkable item; "## 0. Подготовка" is a section header; "## Критерии..." is an item
+              if (/^\d+\.\d+/.test(text) || /критерии/i.test(text)) {
+                pushItem(text);
+              } else {
+                currentItem = null;
+                ensureSection(text);
+              }
+            } else if (level === 3) {
+              pushItem(text);
+            }
+          } else {
+            if (currentItem) {
+              currentItem.bodyLines.push(line);
+            } else if (currentSection && line.trim() && line.trim() !== '---') {
+              // If section has direct body content with no sub-items yet, turn section itself into an item
+              const tempTitle = currentSection.title;
+              pushItem(tempTitle);
+              currentItem.bodyLines.push(line);
+            }
+          }
+        }
+
+        // Handle sections that ended up empty (no sub-items and no body)
+        return result.filter(s => s.items.length > 0);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statuses));
+          localStorage.setItem(STORAGE_KEY_FAIL_COUNTS, JSON.stringify(failCounts));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_STATUS);
+          statuses = saved ? JSON.parse(saved) : {};
+        } catch (e) {
+          statuses = {};
+        }
+        try {
+          const savedCounts = localStorage.getItem(STORAGE_KEY_FAIL_COUNTS);
+          failCounts = savedCounts ? JSON.parse(savedCounts) : {};
+        } catch (e) {
+          failCounts = {};
+        }
+      }
+
+      function getFailCount(id) {
+        return Number(failCounts[id]) || 0;
+      }
+
+      function getAllItems() {
+        const all = [];
+        sections.forEach(s => s.items.forEach(it => all.push(it)));
+        return all;
+      }
+
+      function updateStats() {
+        const all = getAllItems();
+        const total = all.length;
+        let passed = 0;
+        let failed = 0;
+        let flaky = 0;
+
+        all.forEach(it => {
+          const st = statuses[it.id] || 'none';
+          const fc = getFailCount(it.id);
+          if (st === 'passed') passed++;
+          else if (st === 'failed') failed++;
+          if (fc > 1) flaky++;
+        });
+
+        const remaining = total - passed - failed;
+        statPassedEl.textContent = `✓ ${passed}`;
+        statFailedEl.textContent = `✕ ${failed}`;
+        statRemainingEl.textContent = `○ ${remaining}`;
+        flakyCountBadgeEl.textContent = String(flaky);
+
+        barPassedEl.style.width = total ? `${(passed / total) * 100}%` : '0%';
+        barFailedEl.style.width = total ? `${(failed / total) * 100}%` : '0%';
+      }
+
+      function renderList() {
+        updateStats();
+        let html = '';
+        let visibleCount = 0;
+
+        sections.forEach(sec => {
+          const filteredItems = sec.items.filter(it => {
+            const st = statuses[it.id] || 'none';
+            const fc = getFailCount(it.id);
+            if (currentFilter === 'all') return true;
+            if (currentFilter === 'passed') return st === 'passed';
+            if (currentFilter === 'failed') return st === 'failed';
+            if (currentFilter === 'remaining') return st === 'none';
+            if (currentFilter === 'flaky') return fc > 1;
+            return true;
+          });
+
+          if (filteredItems.length === 0) return;
+          visibleCount += filteredItems.length;
+
+          html += `
+            <section class="mb-5">
+              <div class="flex items-center justify-between px-1 mb-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  ${escapeHtml(sec.title)}
+                </h2>
+                <span class="text-[11px] text-zinc-600 font-medium">${filteredItems.length}</span>
+              </div>
+              <div class="space-y-2">
+          `;
+
+          filteredItems.forEach(it => {
+            const st = statuses[it.id] || 'none';
+            const fc = getFailCount(it.id);
+            const bodyText = it.bodyLines.join('\n').trim();
+            const hasBody = bodyText.length > 0;
+
+            let cardClasses = 'bg-zinc-900/90 border-zinc-800/90';
+            let checkClasses = 'border-zinc-600 bg-zinc-950/60 text-transparent';
+            let titleClasses = 'text-zinc-100';
+            let badgeHtml = '';
+            let countBadgeHtml = '';
+
+            if (fc > 0) {
+              const countColors = st === 'failed'
+                ? 'bg-rose-500/25 text-rose-200 border-rose-500/50'
+                : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+              countBadgeHtml = `<span title="${escapeHtml(t('failCountTooltip', fc))}" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide border shrink-0 ${countColors}">×${fc}</span>`;
+            }
+
+            if (st === 'passed') {
+              cardClasses = 'bg-emerald-950/25 border-emerald-500/40';
+              checkClasses = 'border-emerald-500 bg-emerald-500 text-zinc-950';
+              titleClasses = 'text-emerald-100/80 line-through decoration-emerald-500/50';
+            } else if (st === 'failed') {
+              cardClasses = 'bg-rose-950/40 border-rose-500 ring-1 ring-rose-500/40 shadow-md shadow-rose-950/50';
+              checkClasses = 'border-rose-400/70 bg-rose-950/60 text-transparent';
+              titleClasses = 'text-rose-100 font-semibold';
+              badgeHtml = `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0">${t('failedBadge')}</span>`;
+            }
+
+            html += `
+              <article class="rounded-xl border transition-all duration-150 ${cardClasses}" data-item-id="${it.id}">
+                <div class="flex items-stretch">
+                  <!-- Left Zone: Big Touch Checkbox -->
+                  <button type="button" data-action="toggle-pass" data-id="${it.id}"
+                    aria-label="${escapeHtml(t('togglePassAria'))}"
+                    class="w-13 min-w-[52px] flex items-center justify-center p-3 active:scale-90 transition">
+                    <span class="w-7 h-7 rounded-full border-2 flex items-center justify-center transition ${checkClasses}">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <!-- Main Zone: Tap title to open "Тест провален?" dialog -->
+                  <div class="flex-1 min-w-0 py-3 pr-3 flex flex-col justify-center">
+                    <button type="button" data-action="ask-fail" data-id="${it.id}"
+                      class="w-full text-left flex items-start justify-between gap-2 active:opacity-75 transition">
+                      <span class="text-sm leading-snug ${titleClasses}">${escapeHtml(it.title)}</span>
+                      <span class="flex items-center gap-1 shrink-0">${countBadgeHtml}${badgeHtml}</span>
+                    </button>
+
+                    ${hasBody ? `
+                      <div class="mt-2">
+                        <button type="button" data-action="toggle-spoiler" data-id="${it.id}"
+                          class="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 hover:text-zinc-200 py-0.5 px-1.5 -ml-1.5 rounded-md hover:bg-zinc-800/80 transition">
+                          <span class="spoiler-label">${t('spoilerShow')}</span>
+                          <svg class="w-3.5 h-3.5 transition-transform duration-200 spoiler-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+
+                ${hasBody ? `
+                  <div class="spoiler-content hidden px-4 pb-3.5 pt-2 border-t border-zinc-800/70 text-xs text-zinc-300 md-body">
+                    ${renderMarkdownBody(bodyText)}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          });
+
+          html += `</div></section>`;
+        });
+
+        if (visibleCount === 0) {
+          html = `
+            <div class="text-center py-14 px-4">
+              <div class="text-zinc-600 text-sm">${t('emptyFilter')}</div>
+            </div>
+          `;
+        }
+
+        listContainer.innerHTML = html;
+      }
+
+      // Event Delegation for Checklist
+      listContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'toggle-pass') {
+          const current = statuses[id] || 'none';
+          // If passed -> none; if none or failed -> passed
+          statuses[id] = current === 'passed' ? 'none' : 'passed';
+          saveState();
+          renderList();
+        } else if (action === 'ask-fail') {
+          const item = getAllItems().find(x => x.id === id);
+          if (!item) return;
+          activeFailItemId = id;
+          failModalTitle.textContent = item.title;
+          failModal.classList.remove('hidden');
+          failModal.classList.add('flex');
+        } else if (action === 'toggle-spoiler') {
+          const card = btn.closest('article');
+          const content = card.querySelector('.spoiler-content');
+          const chevron = btn.querySelector('.spoiler-chevron');
+          const label = btn.querySelector('.spoiler-label');
+          if (!content) return;
+          const isHidden = content.classList.contains('hidden');
+          content.classList.toggle('hidden');
+          chevron.classList.toggle('rotate-180', isHidden);
+          label.textContent = isHidden ? t('spoilerHide') : t('spoilerShow');
+        }
+      });
+
+      // Fail Modal handlers
+      function closeFailModal() {
+        failModal.classList.add('hidden');
+        failModal.classList.remove('flex');
+        activeFailItemId = null;
+      }
+
+      failYesBtn.addEventListener('click', () => {
+        if (activeFailItemId) {
+          statuses[activeFailItemId] = 'failed';
+          failCounts[activeFailItemId] = getFailCount(activeFailItemId) + 1;
+          saveState();
+          renderList();
+        }
+        closeFailModal();
+      });
+
+      failNoBtn.addEventListener('click', () => {
+        if (activeFailItemId && statuses[activeFailItemId] === 'failed') {
+          statuses[activeFailItemId] = 'none';
+          saveState();
+          renderList();
+        }
+        closeFailModal();
+      });
+
+      failModal.addEventListener('click', (e) => {
+        if (e.target === failModal) closeFailModal();
+      });
+
+      // Filter pills
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        currentFilter = pill.dataset.filter;
+
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-zinc-200';
+          if (p.dataset.filter === 'failed') p.classList.add('text-rose-400/90');
+          if (p.dataset.filter === 'passed') p.classList.add('text-emerald-400/90');
+          if (p.dataset.filter === 'flaky') p.classList.add('text-amber-400/90', 'inline-flex', 'items-center', 'gap-1');
+        });
+        pill.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-zinc-100 text-zinc-950';
+        if (pill.dataset.filter === 'flaky') pill.classList.add('inline-flex', 'items-center', 'gap-1');
+        renderList();
+      });
+
+      // Upload custom .md file
+      document.getElementById('mdFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const text = ev.target.result;
+          const parsed = parseMarkdownPlan(text);
+          if (parsed.length === 0) {
+            showToast(t('toastNoItems'));
+            return;
+          }
+          sections = parsed;
+          statuses = {};
+          failCounts = {};
+          const cleanName = file.name.replace(/\.(md|markdown|txt)$/i, '');
+          const newTitle = `QA: ${cleanName}`;
+          appTitleEl.textContent = newTitle;
+          try {
+            localStorage.setItem(STORAGE_KEY_MD, text);
+            localStorage.setItem(STORAGE_KEY_TITLE, newTitle);
+            localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statuses));
+            localStorage.setItem(STORAGE_KEY_FAIL_COUNTS, JSON.stringify(failCounts));
+          } catch (err) {}
+          renderList();
+          showToast(t('toastLoaded', file.name));
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      });
+
+      // Language toggle
+      langBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        try {
+          localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+        } catch (err) {}
+        applyLanguage();
+      });
+
+      // Help modal handlers
+      document.getElementById('helpBtn').addEventListener('click', () => {
+        helpModal.classList.remove('hidden');
+        helpModal.classList.add('flex');
+      });
+      function closeHelpModal() {
+        helpModal.classList.add('hidden');
+        helpModal.classList.remove('flex');
+      }
+      document.getElementById('helpCloseBtn').addEventListener('click', closeHelpModal);
+      document.getElementById('helpOkBtn').addEventListener('click', closeHelpModal);
+      helpModal.addEventListener('click', (e) => {
+        if (e.target === helpModal) closeHelpModal();
+      });
+
+      // Reset modal handlers
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('resetCancelBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('resetConfirmBtn').addEventListener('click', () => {
+        statuses = {};
+        failCounts = {};
+        saveState();
+        renderList();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast(t('toastReset'));
+      });
+
+      // Export report handlers
+      function formatReportLine(prefix, it) {
+        const fc = getFailCount(it.id);
+        const suffix = fc > 0 ? t('reportFailSuffix', fc) : '';
+        return `${prefix} ${it.title}${suffix}`;
+      }
+
+      function buildReport() {
+        const all = getAllItems();
+        const passed = all.filter(it => statuses[it.id] === 'passed');
+        const failed = all.filter(it => statuses[it.id] === 'failed');
+        const remaining = all.filter(it => !statuses[it.id] || statuses[it.id] === 'none');
+
+        let lines = [];
+        lines.push(`${appTitleEl.textContent}`);
+        lines.push(t('reportSummary', passed.length, failed.length, remaining.length));
+        lines.push('');
+
+        if (failed.length > 0) {
+          lines.push(t('reportFailedHeader'));
+          failed.forEach(it => lines.push(formatReportLine('✕', it)));
+          lines.push('');
+        }
+        if (remaining.length > 0) {
+          lines.push(t('reportRemainingHeader'));
+          remaining.forEach(it => lines.push(formatReportLine('○', it)));
+          lines.push('');
+        }
+        if (passed.length > 0) {
+          lines.push(t('reportPassedHeader'));
+          passed.forEach(it => lines.push(formatReportLine('✓', it)));
+        }
+        return lines.join('\n');
+      }
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        exportText.value = buildReport();
+        exportModal.classList.remove('hidden');
+        exportModal.classList.add('flex');
+      });
+      document.getElementById('exportCloseBtn').addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+      });
+      exportModal.addEventListener('click', (e) => {
+        if (e.target === exportModal) {
+          exportModal.classList.add('hidden');
+          exportModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('copyReportBtn').addEventListener('click', () => {
+        exportText.select();
+        try {
+          document.execCommand('copy');
+          showToast(t('toastCopied'));
+        } catch (err) {
+          showToast(t('toastCopyFail'));
+        }
+      });
+
+      document.getElementById('downloadReportBtn').addEventListener('click', () => {
+        const blob = new Blob([exportText.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qa-report.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Init
+      try {
+        const savedLang = localStorage.getItem(STORAGE_KEY_LANG);
+        if (savedLang === 'en' || savedLang === 'ru') currentLang = savedLang;
+      } catch (e) {}
+
+      loadState();
+      const savedMd = localStorage.getItem(STORAGE_KEY_MD);
+      const savedTitle = localStorage.getItem(STORAGE_KEY_TITLE);
+      const defaultMd = document.getElementById('defaultMarkdown').textContent;
+
+      if (savedMd) {
+        sections = parseMarkdownPlan(savedMd);
+        if (savedTitle) appTitleEl.textContent = savedTitle;
+      } else {
+        sections = parseMarkdownPlan(defaultMd);
+      }
+
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
