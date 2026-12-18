@@ -157,6 +157,20 @@
   <!-- Checklist Container -->
   <main class="max-w-2xl mx-auto px-3 pt-3" id="listContainer"></main>
 
+  <!-- Support / Donations Footer -->
+  <footer class="max-w-2xl mx-auto px-3 mt-10 pt-5 pb-8 border-t border-zinc-800/70 text-center">
+    <p id="donateLabel" class="text-xs text-zinc-400 mb-3">
+      Инструмент бесплатный и без рекламы. Полезно? Можно подкинуть на печеньки ☕
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <a href="https://boosty.to/asm0dev" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 hover:text-orange-300 text-zinc-300 text-xs font-medium transition">
+        <span>🍪</span>
+        <span id="donateCisLabel">Boosty (СНГ)</span>
+      </a>
+    </div>
+  </footer>
+
   <!-- Fail Confirmation Modal -->
   <div id="failModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="w-full max-w-xs bg-zinc-900 border border-zinc-700 rounded-2xl p-5 shadow-2xl transform transition-all">
@@ -499,7 +513,9 @@
           reportFailedHeader: '=== ПРОВАЛЕНО ===',
           reportRemainingHeader: '=== НЕ ПРОВЕРЕНО ===',
           reportPassedHeader: '=== ПРОЙДЕНО ===',
-          reportFailSuffix: (fc) => ` [провалов: ${fc}]`
+          reportFailSuffix: (fc) => ` [провалов: ${fc}]`,
+          donateLabel: 'Инструмент бесплатный и без рекламы. Полезно? Можно подкинуть на печеньки ☕',
+          donateCisLabel: 'Boosty (СНГ)'
         },
         en: {
           defaultTitle: 'QA Plan: Sky Courier',
@@ -548,7 +564,9 @@
           reportFailedHeader: '=== FAILED ===',
           reportRemainingHeader: '=== UNTESTED ===',
           reportPassedHeader: '=== PASSED ===',
-          reportFailSuffix: (fc) => ` [fails: ${fc}]`
+          reportFailSuffix: (fc) => ` [fails: ${fc}]`,
+          donateLabel: 'Free & ad-free tool. Find it useful? Buy me a coffee or cookies ☕',
+          donateCisLabel: 'Boosty (CIS)'
         }
       };
 
@@ -587,6 +605,8 @@
       const exportText = document.getElementById('exportText');
       const helpModal = document.getElementById('helpModal');
       const toastEl = document.getElementById('toast');
+      const donateLabelEl = document.getElementById('donateLabel');
+      const donateCisLabelEl = document.getElementById('donateCisLabel');
       function applyLanguage() {
         document.documentElement.lang = currentLang;
         langBtn.textContent = t('langSwitchLabel');
@@ -631,6 +651,10 @@
         const helpUl = helpModal.querySelector('ul');
         if (helpUl) helpUl.innerHTML = t('helpList').map(li => `<li>${li}</li>`).join('');
         document.getElementById('helpOkBtn').textContent = t('helpOk');
+
+        // Footer donations
+        if (donateLabelEl) donateLabelEl.textContent = t('donateLabel');
+        if (donateCisLabelEl) donateCisLabelEl.textContent = t('donateCisLabel');
 
         renderList();
       }
